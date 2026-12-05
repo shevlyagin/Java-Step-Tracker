@@ -19,37 +19,19 @@ public class StepTracker {
     }
 
     void addNewNumberStepsPerDay() {
-        System.out.println("Enter the month number (1-12): ");
-        if (!scanner.hasNextInt()) {
-            System.out.println("Please enter a valid number.");
-            scanner.next();
-            return;
-        }
-        int month = scanner.nextInt();
+        int month = readInt("Enter the month number (1-12): ");
         if (!isValidMonth(month)) {
             System.out.println("Please enter a month between 1 and 12.");
             return;
         }
 
-        System.out.println("Enter the day number (1-30): ");
-        if (!scanner.hasNextInt()) {
-            System.out.println("Please enter a valid number.");
-            scanner.next();
-            return;
-        }
-        int day = scanner.nextInt();
+        int day = readInt("Enter the day number (1-30): ");
         if (day < 1 || day > MonthData.DAYS_IN_MONTH) {
             System.out.println("Please enter a day between 1 and 30.");
             return;
         }
 
-        System.out.println("Enter the number of steps: ");
-        if (!scanner.hasNextInt()) {
-            System.out.println("Please enter a valid number.");
-            scanner.next();
-            return;
-        }
-        int numberSteps = scanner.nextInt();
+        int numberSteps = readInt("Enter the number of steps: ");
         if (numberSteps < 0) {
             System.out.println("The number of steps cannot be negative.");
             return;
@@ -60,13 +42,7 @@ public class StepTracker {
     }
 
     void changeStepGoal() {
-        System.out.println("Enter a new daily step goal: ");
-        if (!scanner.hasNextInt()) {
-            System.out.println("Please enter a valid number.");
-            scanner.next();
-            return;
-        }
-        int newGoal = scanner.nextInt();
+        int newGoal = readInt("Enter a new daily step goal: ");
 
         if (newGoal > 0) {
             goalByStepsPerDay = newGoal;
@@ -77,13 +53,7 @@ public class StepTracker {
     }
 
     void printStatistic() {
-        System.out.println("Enter the month number (1-12): ");
-        if (!scanner.hasNextInt()) {
-            System.out.println("Please enter a valid number.");
-            scanner.next();
-            return;
-        }
-        int month = scanner.nextInt();
+        int month = readInt("Enter the month number (1-12): ");
 
         if (!isValidMonth(month)) {
             System.out.println("Please enter a month between 1 and 12.");
@@ -112,6 +82,15 @@ public class StepTracker {
 
     boolean isValidMonth(int month) {
         return month >= 1 && month <= MONTHS_IN_YEAR;
+    }
+
+    int readInt(String prompt) {
+        System.out.println(prompt);
+        while (!scanner.hasNextInt()) {
+            scanner.next();
+            System.out.println("Please enter a valid number.");
+        }
+        return scanner.nextInt();
     }
 }
 

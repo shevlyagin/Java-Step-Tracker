@@ -4,11 +4,12 @@ public class MonthData {
 
     private int[] days = new int[DAYS_IN_MONTH];
 
-    void setSteps(int day, int steps) {
+    boolean setSteps(int day, int steps) {
         if (day < 1 || day > DAYS_IN_MONTH || steps < 0) {
-            return;
+            return false;
         }
         days[day - 1] = steps;
+        return true;
     }
 
     long sumStepsFromMonth() {
@@ -37,5 +38,17 @@ public class MonthData {
             bestSeries = Math.max(bestSeries, currentSeries);
         }
         return bestSeries;
+    }
+
+    int getSteps(int day) {
+        return 0;
+    }
+
+    int bestDay() {
+        return 0;
+    }
+
+    int goalDays(int goal) {
+        return 0;
     }
 }

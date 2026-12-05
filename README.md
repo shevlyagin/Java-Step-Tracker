@@ -17,7 +17,7 @@ This project was developed as a practical exercise in Java fundamentals, includi
     - Estimated calories burned
     - Longest consecutive streak of reaching the daily goal
 - Validate month, day, step count, and daily goal values.
-- Handle non-numeric input in the main menu.
+- Handle non-numeric input in all input fields.
 
 ## Technologies
 
@@ -61,8 +61,8 @@ Example monthly statistics:
 ```text
 Total steps: 28000
 Maximum steps: 12000
-Average daily steps: 933.3333333333334
-Distance: 21 km
+Average daily steps: 933.33
+Distance: 21.0 km
 Calories: 1400 kcal
 Best streak: 2
 ```
@@ -74,7 +74,8 @@ src/
 ├── Main.java
 ├── StepTracker.java
 ├── MonthData.java
-└── Converter.java
+├── Converter.java
+└── StepTrackerChecks1.java
 
 docs/
 └── project1.md
@@ -84,9 +85,7 @@ docs/
 
 - The application stores data in memory during execution. Data is not saved after the program exits.
 - Each month contains 30 days, as specified in the original assignment.
-- Distance and calorie estimates use integer calculations.
-- Non-numeric input is handled in the main menu; other prompts expect numeric input.
-
+- Distance is calculated using floating-point arithmetic, while calorie estimates use integer arithmetic.
 ## Original Assignment
 
 The original project requirements are available in [docs/project1.md](docs/project1.md).
