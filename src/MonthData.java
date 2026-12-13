@@ -8,6 +8,7 @@ public class MonthData {
         if (day < 1 || day > DAYS_IN_MONTH || steps < 0) {
             return false;
         }
+
         days[day - 1] = steps;
         return true;
     }
@@ -41,7 +42,10 @@ public class MonthData {
     }
 
     int getSteps(int day) {
-        return 0;
+        if (day < 1 || day > DAYS_IN_MONTH) {
+            return 0;
+        }
+        return days[day - 1];
     }
 
     int bestDay() {

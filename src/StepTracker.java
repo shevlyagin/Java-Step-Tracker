@@ -20,25 +20,22 @@ public class StepTracker {
 
     void addNewNumberStepsPerDay() {
         int month = readInt("Enter the month number (1-12): ");
+
         if (!isValidMonth(month)) {
             System.out.println("Please enter a month between 1 and 12.");
             return;
         }
 
         int day = readInt("Enter the day number (1-30): ");
-        if (day < 1 || day > MonthData.DAYS_IN_MONTH) {
-            System.out.println("Please enter a day between 1 and 30.");
-            return;
-        }
-
         int numberSteps = readInt("Enter the number of steps: ");
-        if (numberSteps < 0) {
-            System.out.println("The number of steps cannot be negative.");
-            return;
-        }
 
-        monthToData[month - 1].setSteps(day, numberSteps);
-        System.out.println("Steps saved successfully.");
+        boolean success = monthToData[month - 1].setSteps(day, numberSteps);
+
+        if (success) {
+            System.out.println("Steps saved successfully.");
+        } else {
+            System.out.println("Invalid day or number of steps.");
+        }
     }
 
     void changeStepGoal() {
