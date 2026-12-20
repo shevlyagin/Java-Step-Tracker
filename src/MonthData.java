@@ -27,8 +27,6 @@ public class MonthData {
             if (steps > max) max = steps;
         }
         return max;
-
-
     }
 
     int bestSeries(int goal) {
@@ -49,10 +47,26 @@ public class MonthData {
     }
 
     int bestDay() {
-        return 0;
+        int bestSteps = 0;
+        int day = 0;
+
+        for (int i = 0; i < days.length; i++) {
+            if (days[i] > bestSteps) {
+                bestSteps = days[i];
+                day = i + 1;
+            }
+        }
+        return day;
     }
 
     int goalDays(int goal) {
-        return 0;
+        int count = 0;
+
+        for (int steps : days) {
+            if (steps >= goal) {
+                count++;
+            }
+        }
+        return count;
     }
 }
