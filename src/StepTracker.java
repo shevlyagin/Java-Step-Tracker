@@ -75,6 +75,12 @@ public class StepTracker {
 
         int bestStreak = monthData.bestSeries(goalByStepsPerDay);
         System.out.println("Best streak: " + bestStreak);
+
+        int bestDay = monthData.bestDay();
+        System.out.println("Best day: " + bestDay);
+
+        int goalDays = monthData.goalDays(goalByStepsPerDay);
+        System.out.println("Days with goal achieved: " + goalDays);
     }
 
     boolean isValidMonth(int month) {
